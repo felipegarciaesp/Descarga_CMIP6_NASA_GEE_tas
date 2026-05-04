@@ -39,7 +39,7 @@ var dataset = ee.ImageCollection('NASA/GDDP-CMIP6')
 
 var tas_data = dataset.map(function(image) {
   return image.addBands(image.subtract(273.15).select(['tasmin'], ['tas_C']));
-});
+}); // Con .select(['XX'], ['YY']) se toma la banda 'XX' y se renombra a 'YY'.
 
 var tas_data = tas_data.select('tas_C');
 
